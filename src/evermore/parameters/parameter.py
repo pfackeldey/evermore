@@ -42,7 +42,9 @@ class BaseParameter(nnx.Variable[V]):
         tags: frozenset[Hashable] = frozenset(),
         **kwargs: tp.Any,
     ) -> None:
-        super().__init__(value=float_array(value), **kwargs)
+        # cast to V so it passes ty check
+        # no shape check of concrete V type hint
+        super().__init__(value=tp.cast(V, float_array(value)), **kwargs)
 
         # store other metadata
         self.set_metadata(name=name)
