@@ -43,7 +43,7 @@ class BaseParameter(nnx.Variable[V]):
         **kwargs: tp.Any,
     ) -> None:
         # cast to V so it passes ty check
-        # float_array does not respect shape of concrete V type hint
+        # no shape check of concrete V type hint
         super().__init__(value=tp.cast(V, float_array(value)), **kwargs)
 
         # store other metadata
