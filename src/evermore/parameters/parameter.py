@@ -86,6 +86,10 @@ class BaseParameter(nnx.Variable[V]):
         See Also:
             :class:`~evermore.binned.effect.Linear`: linear effect
 
+        Examples:
+            >>> import evermore as evm
+            >>> theta = evm.Parameter(value=1.0)
+            >>> mod = theta.scale()
         """
         from evermore.binned.effect import Linear
         from evermore.binned.modifier import Modifier
