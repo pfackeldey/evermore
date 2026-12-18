@@ -85,12 +85,25 @@ class Lambda(BaseEffect):
 
 
 class Linear(BaseEffect):
-    def __init__(self, offset: ArrayLike, slope: ArrayLike):
-        self.offset = float_array(offset)
+    """Scales the histogram by a linear function of the parameter value.
+
+    The applied scaling factor is ``value * slope + intercept``.
+    The histogram itself is multiplied with this factor.
+    There is no constant offset to the histogram
+    (the offset of the returned :class:`~evermore.binned.effect.OffsetAndScale` is zero).
+    """
+
+    def __init__(self, intercept: ArrayLike, slope: ArrayLike):
+        """
+        Args:
+            intercept: constant term of the linear scaling
+            slope: slope of the linear scaling
+        """
+        self.intercept = float_array(intercept)
         self.slope = float_array(slope)
 
     def __call__(self, value: V, hist: H) -> OffsetAndScale:
-        sf = value * self.slope + self.offset
+        sf = value * self.slope + self.intercept
         return OffsetAndScale(offset=jnp.zeros_like(hist), scale=sf).broadcast()
 
 

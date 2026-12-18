@@ -49,7 +49,7 @@ def test_Identity():
 
 
 def test_Linear():
-    effect: Linear = Linear(slope=1.0, offset=0.0)
+    effect: Linear = Linear(slope=1.0, intercept=0.0)
 
     hist = jnp.array([1.0, 2.0, 3.0])
 
@@ -66,7 +66,7 @@ def test_Linear():
         ).broadcast(),
     )
 
-    effect = Linear(slope=0.0, offset=1.0)
+    effect = Linear(slope=0.0, intercept=1.0)
     assert compare_offset_and_scale(
         effect(value=jnp.array(0.0), hist=hist),
         OffsetAndScale(
@@ -80,7 +80,7 @@ def test_Linear():
         ).broadcast(),
     )
 
-    effect = Linear(slope=1.0, offset=1.0)
+    effect = Linear(slope=1.0, intercept=1.0)
     assert compare_offset_and_scale(
         effect(value=jnp.array(0.0), hist=hist),
         OffsetAndScale(

@@ -158,7 +158,7 @@ For binned likelihoods in HEP, evermore pre-defines the most common types of eff
 
 Linear Scaling
 
-:   `evm.effect.Linear` allows to scale data based on a linear function with a `slope` and an `offset`.
+:   `evm.effect.Linear` allows to scale data based on a linear function with a `slope` and an `intercept`.
     This effect returns multiplicative variation.
 
 
@@ -229,7 +229,7 @@ import evermore as evm
 param = evm.Parameter(value=1.1)
 
 # create the modifier
-modify = evm.Modifier(value=param.get_value(), effect=evm.effect.Linear(offset=0, slope=1))
+modify = evm.Modifier(value=param.get_value(), effect=evm.effect.Linear(intercept=0, slope=1))
 
 # apply the modifier
 modify(jnp.array([10, 20, 30]))

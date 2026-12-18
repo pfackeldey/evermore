@@ -251,11 +251,11 @@ rel_unc = 0.1 / hist
 
 modifier = evm.Modifier(
     parameter=param,
-    effect=evm.effect.Linear(offset=1, slope=rel_unc),
+    effect=evm.effect.Linear(intercept=1, slope=rel_unc),
 )
 
 # or short-hand:
-modifier = param.scale(offset=1, slope=rel_unc)
+modifier = param.scale(intercept=1, slope=rel_unc)
 ```
 
 :::
@@ -297,7 +297,7 @@ param = evm.Parameter()
 
 modifier = evm.Modifier(
     parameter=param,
-    effect=evm.effect.Linear(offset=0, slope=1),
+    effect=evm.effect.Linear(intercept=0, slope=1),
 )
 
 # or short-hand:
@@ -339,7 +339,7 @@ param = evm.Parameter(value=[0.0, 0.0, 0.0])
 
 modifier = evm.Modifier(
     parameter=param,
-    effect=evm.effect.Linear(offset=0, slope=1),
+    effect=evm.effect.Linear(intercept=0, slope=1),
 )
 
 # or short-hand:

@@ -72,6 +72,7 @@ nitpick_ignore = [
 always_document_param_types = True
 
 autodoc_member_order = "bysource"
+autodoc_class_signature = "separated"
 
 
 mathjax3_config = {
