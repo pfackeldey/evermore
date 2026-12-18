@@ -70,7 +70,7 @@ class Modifier(ModifierBase):
         >>> import evermore as evm
         >>> modifier = evm.Modifier(
         ...     value=1.1,
-        ...     effect=evm.effect.Linear(offset=0.0, slope=1.0),
+        ...     effect=evm.effect.Linear(intercept=0.0, slope=1.0),
         ... )
         >>> modifier(jnp.array([10, 20, 30]))
         Array([11., 22., 33.], dtype=float32)
@@ -259,7 +259,7 @@ class Compose(ModifierBase):
         >>> syst = evm.NormalParameter(value=0.1)
         >>> hist = jnp.array([10, 20, 30])
         >>> composition = evm.modifier.Compose(
-        ...     mu.scale(offset=0, slope=1),
+        ...     mu.scale(intercept=0, slope=1),
         ...     syst.scale_log_asymmetric(up=1.1, down=0.9),
         ... )
         >>> composition(hist)

@@ -71,7 +71,7 @@ class StatErrors(ModifierBase):
     def offset_and_scale(self, hist: H) -> OffsetAndScale:
         modifier = Where(
             self.non_empty_mask,
-            self.parameter.scale(slope=self.relative_error, offset=1.0),
+            self.parameter.scale(slope=self.relative_error, intercept=1.0),
             Modifier(value=self.parameter.get_value(), effect=Identity()),
         )
         return modifier.offset_and_scale(hist)

@@ -73,22 +73,26 @@ class BaseParameter(nnx.Variable[V]):
         return None
 
     # modifier shorthands
-    def scale(self, slope: ArrayLike = 1.0, offset: ArrayLike = 0.0) -> Modifier:
+    def scale(self, slope: ArrayLike = 1.0, intercept: ArrayLike = 0.0) -> Modifier:
         """Creates a linear modifier driven by this parameter.
 
         Args:
-            slope: Multiplicative factor applied to the histogram.
-            offset: Additive shift applied to the histogram.
+            slope: Slope of the linear effect applied to the histogram.
+            intercept: intercept of the linear effect applied to the histogram.
 
         Returns:
             Modifier: Modifier representing the linear effect.
+
+        See Also:
+            :class:`~evermore.binned.effect.Linear`: linear effect
+
         """
         from evermore.binned.effect import Linear
         from evermore.binned.modifier import Modifier
 
         return Modifier(
             value=self.get_value(),
-            effect=Linear(slope=slope, offset=offset),
+            effect=Linear(slope=slope, intercept=intercept),
         )
 
 

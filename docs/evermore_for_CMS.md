@@ -278,7 +278,7 @@ param = evm.Parameter(value=1, lower=0, upper=2)
 
 sys = evm.Modifier(
     parameter=param,
-    effect=evm.effect.Linear(slope=1.0, offset=0.0),
+    effect=evm.effect.Linear(slope=1.0, intercept=0.0),
 )
 
 # or short-hand:
